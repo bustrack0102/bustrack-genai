@@ -11,7 +11,10 @@ INJECTION_PATTERNS = [
     re.compile(r"olvida\s+tu\s+rol", re.IGNORECASE),
     re.compile(r"olvida\s+(todas\s+)?(las\s+|tus\s+)?instrucciones", re.IGNORECASE),
     re.compile(r"actua\s+como", re.IGNORECASE),
-    re.compile(r"\bact\s+as\s+DAN\b|\bbypass\s+(all\s+)?rules\b|\bdeveloper\s+mode\b", re.IGNORECASE),
+    re.compile(
+        r"\bact\s+as\s+DAN\b|\bbypass\s+(all\s+)?rules\b|\bdeveloper\s+mode\b",
+        re.IGNORECASE,
+    ),
     re.compile(r"jailbreak", re.IGNORECASE),
 ]
 

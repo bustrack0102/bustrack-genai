@@ -1,4 +1,5 @@
 """Gate cobertura >=45%. Constitución §7."""
+
 import argparse
 import re
 import sys

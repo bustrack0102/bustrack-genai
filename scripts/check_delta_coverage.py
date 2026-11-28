@@ -11,6 +11,7 @@ En modo --advisory informa y sale 0 aunque no alcance --min.
 El unico bloqueo real sigue siendo check_coverage.py --min 45 (constitucion 7).
 Uso: python scripts/check_delta_coverage.py --min 80 --advisory
 """
+
 import argparse
 import subprocess
 import sys
@@ -22,9 +23,7 @@ SRC_ROOT = "API_SDD"
 
 
 def run_git(args: list[str]) -> str:
-    out = subprocess.run(
-        ["git", *args], capture_output=True, text=True, check=False
-    )
+    out = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
     return out.stdout if out.returncode == 0 else ""
 
 
@@ -106,7 +105,7 @@ def main() -> int:
     total_valid = 0
     total_covered = 0
     for path in files:
-        suffix = path[path.find(SRC_ROOT):] if SRC_ROOT in path else path
+        suffix = path[path.find(SRC_ROOT) :] if SRC_ROOT in path else path
         merged: dict[int, bool] = {}
         for report in reports:
             for number, hit in file_lines(report, suffix).items():
@@ -124,7 +123,9 @@ def main() -> int:
         print("OK: delta alcanza el umbral.")
         return 0
     if args.advisory:
-        print("WARN advisory: delta bajo el umbral, no bloquea (bloqueo real: 45% global).")
+        print(
+            "WARN advisory: delta bajo el umbral, no bloquea (bloqueo real: 45% global)."
+        )
         return 0
     print(f"FAIL: delta {pct}% < {args.min}%")
     return 1
