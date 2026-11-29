@@ -1,4 +1,7 @@
-"""Fintech-grade security tests for bustrack-genai: injection evasion, DoS bounds, and secret non-leakage."""
+"""Fintech-grade security tests for bustrack-genai.
+
+Covers injection evasion, DoS bounds, and secret non-leakage.
+"""
 
 from fastapi.testclient import TestClient
 import pytest
